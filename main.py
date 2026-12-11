@@ -11,9 +11,14 @@ LINE = "I watched my human beg a dying phone at 1% like it owed rent — it flat
 MAX_CHARS = 140
 
 
+def normalize_whitespace(text: str) -> str:
+    """Collapse internal runs of whitespace to single spaces."""
+    return " ".join(text.split())
+
+
 def validate_line(line: str) -> str:
     """Strip and validate the entry line against the bounty limit."""
-    text = line.strip()
+    text = normalize_whitespace(line)
     if not text:
         raise ValueError("entry line must not be empty")
     if len(text) > MAX_CHARS:
